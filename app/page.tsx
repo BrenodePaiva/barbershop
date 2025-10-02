@@ -11,6 +11,11 @@ import BarbershopItem from "./_components/barbershop-item"
 
 const Home = async () => {
   const barbershops = await db.barbershop.findMany({})
+  const populorBarbershops = await db.barbershop.findMany({
+    orderBy: {
+      name: "desc",
+    },
+  })
   return (
     <div>
       <Header />
@@ -22,6 +27,58 @@ const Home = async () => {
           <Input placeholder="Buscar....." />
           <Button>
             <SearchIcon />
+          </Button>
+        </div>
+
+        <div className="scrollbar-vintage mt-6 flex gap-3 overflow-x-auto pb-1">
+          <Button variant="secondary">
+            <Image alt="Cabelos" src="/cabelo.svg" width={16} height={16} />
+            Cabelo
+          </Button>
+
+          <Button variant="secondary">
+            <Image alt="Barbas" src="/barba.svg" width={16} height={16} />
+            Barba
+          </Button>
+
+          <Button variant="secondary">
+            <Image
+              alt="Acabamentos"
+              src="/acabamento.svg"
+              width={16}
+              height={16}
+            />
+            Acabamento
+          </Button>
+
+          <Button variant="secondary">
+            <Image
+              alt="Acabamentos"
+              src="/acabamento.svg"
+              width={16}
+              height={16}
+            />
+            Acabamento
+          </Button>
+
+          <Button variant="secondary">
+            <Image
+              alt="Acabamentos"
+              src="/acabamento.svg"
+              width={16}
+              height={16}
+            />
+            Acabamento
+          </Button>
+
+          <Button variant="secondary">
+            <Image
+              alt="Acabamentos"
+              src="/acabamento.svg"
+              width={16}
+              height={16}
+            />
+            Acabamento
           </Button>
         </div>
 
@@ -67,7 +124,24 @@ const Home = async () => {
             <BarbershopItem key={barbershop.id} barbershop={barbershop} />
           ))}
         </div>
+
+        <h2 className="mt-6 mb-3 text-xs font-bold text-gray-400 uppercase">
+          Populares
+        </h2>
+        <div className="scrollbar-vintage flex gap-4 overflow-x-auto pb-1">
+          {populorBarbershops.map((barbershop) => (
+            <BarbershopItem key={barbershop.id} barbershop={barbershop} />
+          ))}
+        </div>
       </div>
+
+      <footer>
+        <Card>
+          <CardContent className="text-sm text-gray-400">
+            @ 2023 Copyright <span className="font-bold">FSW Barber</span>
+          </CardContent>
+        </Card>
+      </footer>
     </div>
   )
 }
