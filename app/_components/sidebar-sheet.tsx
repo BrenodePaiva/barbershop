@@ -92,15 +92,19 @@ const SidebarSheet = () => {
 
       <div className="flex flex-col gap-2 border-b border-solid px-5 pb-5">
         {quickSearchOptions.map((option) => (
-          <Button className="justify-start" variant="ghost" key={option.title}>
-            <Image
-              alt={option.title}
-              src={option.imageUrl}
-              width={18}
-              height={18}
-            />
-            {option.title}
-          </Button>
+          <SheetClose asChild key={option.title}>
+            <Button className="justify-start" variant="ghost" asChild>
+              <Link href={`/barbershop?service=${option.title}`}>
+                <Image
+                  alt={option.title}
+                  src={option.imageUrl}
+                  width={18}
+                  height={18}
+                />
+                {option.title}
+              </Link>
+            </Button>
+          </SheetClose>
         ))}
       </div>
 

@@ -6,6 +6,7 @@ import BarbershopItem from "./_components/barbershop-item"
 import { quickSearchOptions } from "./_constants/search"
 import BookingItem from "./_components/booking-item"
 import Search from "./_components/search"
+import Link from "next/link"
 
 const Home = async () => {
   const barbershops = await db.barbershop.findMany({})
@@ -21,26 +22,22 @@ const Home = async () => {
         <h2 className="text-xl font-bold">Olá, Usuário</h2>
         <p>Segunda-feira, 05 de agosto.</p>
 
-        {/* <div className="mt-6 flex items-center gap-2">
-          <Input placeholder="Buscar....." />
-          <Button>
-            <SearchIcon />
-          </Button>
-        </div> */}
         <div className="mt-6">
           <Search />
         </div>
 
         <div className="scrollbar-vintage mt-6 flex gap-3 overflow-x-auto pb-1">
           {quickSearchOptions.map((option) => (
-            <Button variant="secondary" key={option.title}>
-              <Image
-                alt={option.title}
-                src={option.imageUrl}
-                width={16}
-                height={16}
-              />
-              {option.title}
+            <Button variant="secondary" key={option.title} asChild>
+              <Link href={`/barbershop?service=${option.title}`}>
+                <Image
+                  alt={option.title}
+                  src={option.imageUrl}
+                  width={16}
+                  height={16}
+                />
+                {option.title}
+              </Link>
             </Button>
           ))}
         </div>
