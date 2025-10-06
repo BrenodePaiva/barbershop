@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link"
 import { Button } from "./ui/button"
 import { SheetClose, SheetContent, SheetHeader, SheetTitle } from "./ui/sheet"
@@ -12,52 +13,67 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog"
+import { signIn, signOut, useSession } from "next-auth/react"
+import { Avatar, AvatarImage } from "./ui/avatar"
 
 const SidebarSheet = () => {
+  const handleLoginWithGoogleClick = () => signIn("google")
+  const { data } = useSession()
+  const handleLogoutClick = () => signOut()
+
   return (
     <SheetContent className="overflow-y-auto">
       <SheetHeader>
         <SheetTitle className="text-left">Menu</SheetTitle>
       </SheetHeader>
 
-      <div className="flex items-center justify-between gap-3 border-b border-solid px-5 pb-5">
-        <h2 className="font-bold">Olá, faça seu login!</h2>
+      {data?.user ? (
+        <div className="flex items-center gap-3 border-b border-solid px-5 pb-5">
+          <Avatar>
+            <AvatarImage src={data?.user?.image ?? ""} />
+          </Avatar>
 
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button size="icon">
-              <LogInIcon />
-            </Button>
-          </DialogTrigger>
+          <div>
+            <p className="font-bold">{data.user.name}</p>
+            <p className="text-xs">{data.user.email}</p>
+          </div>
+        </div>
+      ) : (
+        <div className="flex items-center justify-between gap-3 border-b border-solid px-5 pb-5">
+          <h2 className="font-bold">Olá, faça seu login!</h2>
 
-          <DialogContent className="w-[90%]">
-            <DialogHeader>
-              <DialogTitle>Faça login na plataforma</DialogTitle>
-              <DialogDescription>
-                Conecte-se usando sua conta do Google.
-              </DialogDescription>
-            </DialogHeader>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button size="icon">
+                <LogInIcon />
+              </Button>
+            </DialogTrigger>
 
-            <Button variant="outline" className="font-bold">
-              <Image
-                alt="Fazer login com o Google"
-                src="/google.svg"
-                width={18}
-                height={18}
-              />
-              Google
-            </Button>
-          </DialogContent>
-        </Dialog>
-        {/* <Avatar>
-          <AvatarImage src="/Banner-01.png" />
-        </Avatar>
+            <DialogContent className="w-[90%]">
+              <DialogHeader>
+                <DialogTitle>Faça login na plataforma</DialogTitle>
+                <DialogDescription>
+                  Conecte-se usando sua conta do Google.
+                </DialogDescription>
+              </DialogHeader>
 
-        <div>
-          <p className="font-bold">Felipe Rocha</p>
-          <p className="text-xs">feliperocha@gmail.com</p>
-        </div> */}
-      </div>
+              <Button
+                variant="outline"
+                className="font-bold"
+                onClick={handleLoginWithGoogleClick}
+              >
+                <Image
+                  alt="Fazer login com o Google"
+                  src="/google.svg"
+                  width={18}
+                  height={18}
+                />
+                Google
+              </Button>
+            </DialogContent>
+          </Dialog>
+        </div>
+      )}
 
       <div className="flex flex-col gap-2 border-b border-solid px-5 pb-5">
         <SheetClose asChild>
@@ -89,7 +105,11 @@ const SidebarSheet = () => {
       </div>
 
       <div className="flex flex-col gap-2 px-5">
-        <Button className="justify-start" variant="ghost">
+        <Button
+          className="justify-start"
+          variant="ghost"
+          onClick={handleLogoutClick}
+        >
           <LogOutIcon size={18} />
           Sair da conta
         </Button>
