@@ -23,6 +23,7 @@ const eslintConfig = [
     files: ["**/*.ts", "**/*.tsx"], // aplica regras apenas a arquivos TypeScript
     rules: {
       "@typescript-eslint/no-unused-vars": "error",
+      "@typescript-eslint/no-explicit-any": "off",
     },
   },
 ]
