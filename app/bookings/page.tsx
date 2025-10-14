@@ -54,19 +54,27 @@ const Bookings = async () => {
 
       <div className="space-y-3 p-5">
         <h1 className="text-xl font-bold">Agendamentos</h1>
-        <h2 className="mt-6 mb-3 text-xs font-bold text-gray-400 uppercase">
-          Confirmados
-        </h2>
-        {confirmedBookings.map((booking) => (
-          <BookingItem booking={booking} key={booking.id} />
-        ))}
+        {confirmedBookings.length > 0 && (
+          <>
+            <h2 className="mt-6 mb-3 text-xs font-bold text-gray-400 uppercase">
+              Confirmados
+            </h2>
+            {confirmedBookings.map((booking) => (
+              <BookingItem booking={booking} key={booking.id} />
+            ))}
+          </>
+        )}
 
-        <h2 className="mt-6 mb-3 text-xs font-bold text-gray-400 uppercase">
-          Finalizados
-        </h2>
-        {concludedBookings.map((booking) => (
-          <BookingItem booking={booking} key={booking.id} />
-        ))}
+        {concludedBookings.length > 0 && (
+          <>
+            <h2 className="mt-6 mb-3 text-xs font-bold text-gray-400 uppercase">
+              Finalizados
+            </h2>
+            {concludedBookings.map((booking) => (
+              <BookingItem booking={booking} key={booking.id} />
+            ))}
+          </>
+        )}
       </div>
     </>
   )
