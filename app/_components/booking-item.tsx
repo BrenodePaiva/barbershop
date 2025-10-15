@@ -40,9 +40,10 @@ interface BookingItemProps {
       }
     }
   }>
+  width?: string
 }
 
-const BookingItem = ({ booking }: BookingItemProps) => {
+const BookingItem = ({ booking, width = "min-w-full" }: BookingItemProps) => {
   const [isSheepOpen, setIsSheetOpen] = useState(false)
   const {
     service: { barbershop },
@@ -65,7 +66,7 @@ const BookingItem = ({ booking }: BookingItemProps) => {
   }
   return (
     <Sheet open={isSheepOpen} onOpenChange={handleSheetOpenChange}>
-      <SheetTrigger className="min-w-full">
+      <SheetTrigger className={`${width}`}>
         <Card className="w-full p-0">
           <CardContent className="flex justify-between p-0">
             <div className="flex flex-col gap-2 py-5 pl-5">

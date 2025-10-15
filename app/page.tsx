@@ -93,7 +93,11 @@ const Home = async () => {
             </h2>
             <div className="scrollbar-vintage flex gap-3 overflow-x-auto pb-1">
               {bookings.map((booking) => (
-                <BookingItem booking={booking} key={booking.id} />
+                <BookingItem
+                  booking={JSON.parse(JSON.stringify(booking))}
+                  key={booking.id}
+                  width="min-w-[90%]"
+                />
               ))}
             </div>
           </>
