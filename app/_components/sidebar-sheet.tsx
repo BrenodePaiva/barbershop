@@ -9,10 +9,14 @@ import { Dialog, DialogContent, DialogTrigger } from "./ui/dialog"
 import { signOut, useSession } from "next-auth/react"
 import { Avatar, AvatarImage } from "./ui/avatar"
 import SignInDialog from "./sign-in-dialog"
+import { usePathname, useSearchParams } from "next/navigation"
 
 const SidebarSheet = () => {
   const { data } = useSession()
   const handleLogoutClick = () => signOut()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const service = searchParams.get("service")
 
   return (
     <SheetContent className="overflow-y-auto">
@@ -51,14 +55,22 @@ const SidebarSheet = () => {
 
       <div className="flex flex-col gap-2 border-b border-solid px-5 pb-5">
         <SheetClose asChild>
-          <Button className="justify-start" asChild>
+          <Button
+            className="justify-start"
+            variant={pathname === "/" ? "default" : "ghost"}
+            asChild
+          >
             <Link href="/">
               <HomeIcon size={18} />
               Início
             </Link>
           </Button>
         </SheetClose>
-        <Button className="justify-start" variant="ghost" asChild>
+        <Button
+          className="justify-start"
+          variant={pathname === "/bookings" ? "default" : "ghost"}
+          asChild
+        >
           <Link href="/bookings">
             <CalendarIcon size={18} />
             Agendamento
@@ -69,7 +81,11 @@ const SidebarSheet = () => {
       <div className="flex flex-col gap-2 border-b border-solid px-5 pb-5">
         {quickSearchOptions.map((option) => (
           <SheetClose asChild key={option.title}>
-            <Button className="justify-start" variant="ghost" asChild>
+            <Button
+              className="justify-start"
+              variant={service === option.title ? "default" : "ghost"}
+              asChild
+            >
               <Link href={`/barbershop?service=${option.title}`}>
                 <Image
                   alt={option.title}
