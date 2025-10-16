@@ -4,20 +4,21 @@ import Search from "../_components/search"
 import { db } from "../_lib/prisma"
 
 interface BarbershopsPageProps {
-  searchParams: {
+  searchParams: Promise<{
     title?: string
     service?: string
-  }
+  }>
 }
 
 const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
+  const { title, service } = await searchParams
   const barbershops = await db.barbershop.findMany({
     where: {
       OR: [
-        searchParams.title
+        title
           ? {
               name: {
-                contains: searchParams.title,
+                contains: title,
                 mode: "insensitive",
               },
             }
@@ -25,7 +26,7 @@ const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
               services: {
                 some: {
                   name: {
-                    contains: searchParams.service,
+                    contains: service,
                     mode: "insensitive",
                   },
                 },
@@ -43,7 +44,7 @@ const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
 
       <div className="px-5">
         <h2 className="mt-6 mb-3 text-xs font-bold text-gray-400 uppercase">
-          Resultados para &quot;{searchParams.title || searchParams.service}
+          Resultados para &quot;{title || service}
           &quot;
         </h2>
 
