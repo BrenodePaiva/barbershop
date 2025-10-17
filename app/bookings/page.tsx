@@ -1,15 +1,14 @@
 import { getServerSession } from "next-auth"
-import Header from "../_components/header"
 import { authOptions } from "../_lib/auth"
-import { notFound } from "next/navigation"
 import BookingItem from "../_components/booking-item"
 import { getConfirmedBookings } from "../_data/get-confirmed-bookings"
 import { getConcluedBookings } from "../_data/get-conclued-bookings"
+import SignInCard from "../_components/sign-in-card"
 
 const Bookings = async () => {
   const session = await getServerSession(authOptions)
   if (!session?.user) {
-    return notFound()
+    return <SignInCard />
   }
 
   const confirmedBookings = await getConfirmedBookings()
@@ -17,8 +16,7 @@ const Bookings = async () => {
 
   return (
     <>
-      <Header />
-
+      {/* <Header /> */}
       <div className="space-y-3 p-5">
         <h1 className="text-xl font-bold">Agendamentos</h1>
         {confirmedBookings.length === 0 && concludedBookings.length === 0 && (
