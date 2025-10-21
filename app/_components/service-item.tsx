@@ -13,7 +13,7 @@ import {
 import { Calendar } from "./ui/calendar"
 import { ptBR } from "date-fns/locale"
 import { useEffect, useMemo, useState } from "react"
-import { isPast, isToday, set } from "date-fns"
+import { add, isBefore, isToday, set } from "date-fns"
 import { createBooking } from "../_actions/create-booking"
 import { useSession } from "next-auth/react"
 import { toast } from "sonner"
@@ -60,8 +60,25 @@ const getTimeList = ({ bookings, selectedDay }: GetTimeListProps) => {
     const hour = Number(time.split(":")[0])
     const minutes = Number(time.split(":")[1])
 
-    const timeIsOnThePast = isPast(set(new Date(), { hours: hour, minutes }))
-    if (timeIsOnThePast && isToday(selectedDay)) {
+    const now = new Date()
+    const limit = add(now, { hours: 1 })
+
+    const targetTime = set(selectedDay, {
+      hours: hour,
+      minutes,
+      seconds: 0,
+      milliseconds: 0,
+    })
+
+    // const timeIsOnThePast = isPast(set(new Date(), { hours: hour, minutes }))
+    // if (
+    //   timeIsOnThePast &&
+    //   isToday(selectedDay) &&
+    //   isBefore(targetTime, limit)
+    // ) {
+    //   return false
+    // }
+    if (isToday(selectedDay) && isBefore(targetTime, limit)) {
       return false
     }
 
@@ -165,7 +182,7 @@ const ServiceItem = ({ service, barbershop }: ServiceItemProps) => {
 
   return (
     <>
-      <Card className="py-3">
+      <Card className="max-w-[443px] py-3 lg:items-stretch">
         <CardContent className="flex items-center gap-3 px-3">
           <div className="relative max-h-[110px] min-h-[110px] max-w-[110px] min-w-[110px]">
             <Image

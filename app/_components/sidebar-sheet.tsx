@@ -66,16 +66,18 @@ const SidebarSheet = () => {
             </Link>
           </Button>
         </SheetClose>
-        <Button
-          className="justify-start"
-          variant={pathname === "/bookings" ? "default" : "ghost"}
-          asChild
-        >
-          <Link href="/bookings">
-            <CalendarIcon size={18} />
-            Agendamento
-          </Link>
-        </Button>
+        <SheetClose asChild>
+          <Button
+            className="justify-start"
+            variant={pathname === "/bookings" ? "default" : "ghost"}
+            asChild
+          >
+            <Link href="/bookings">
+              <CalendarIcon size={18} />
+              Agendamento
+            </Link>
+          </Button>
+        </SheetClose>
       </div>
 
       <div className="flex flex-col gap-2 border-b border-solid px-5 pb-5">
