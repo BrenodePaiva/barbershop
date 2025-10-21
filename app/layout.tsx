@@ -4,6 +4,7 @@ import "./globals.css"
 import { Toaster } from "sonner"
 import Footer from "./_components/footer"
 import AuthProvider from "./_providers/auth"
+import HeaderSwitcher from "./_components/header-switcher"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <AuthProvider>
-          <div className="flex h-full flex-col">
+          <HeaderSwitcher />
+          <div className="flex min-h-[calc(100vh-86px)] flex-col">
             <div className="flex-1">{children}</div>
             <Footer />
           </div>
