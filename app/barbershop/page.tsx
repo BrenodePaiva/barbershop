@@ -1,7 +1,6 @@
 import BarbershopItem from "../_components/barbershop-item"
-import Header from "../_components/header"
 import Search from "../_components/search"
-import { db } from "../_lib/prisma"
+import { getSearchBarbershop } from "../_data/get-search-barbershop"
 
 interface BarbershopsPageProps {
   searchParams: Promise<{
@@ -12,33 +11,10 @@ interface BarbershopsPageProps {
 
 const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
   const { title, service } = await searchParams
-  const barbershops = await db.barbershop.findMany({
-    where: {
-      OR: [
-        title
-          ? {
-              name: {
-                contains: title,
-                mode: "insensitive",
-              },
-            }
-          : {
-              services: {
-                some: {
-                  name: {
-                    contains: service,
-                    mode: "insensitive",
-                  },
-                },
-              },
-            },
-      ],
-    },
-  })
+  const barbershops = await getSearchBarbershop({ title, service })
   return (
     <div>
-      <Header />
-      <div className="my-6 px-5">
+      <div className="my-6 max-w-[500px] px-5 md:hidden">
         <Search />
       </div>
 
@@ -48,7 +24,7 @@ const BarbershopsPage = async ({ searchParams }: BarbershopsPageProps) => {
           &quot;
         </h2>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="mb-5 flex flex-wrap gap-4">
           {barbershops.map((barbershop) => (
             <BarbershopItem key={barbershop.id} barbershop={barbershop} />
           ))}
